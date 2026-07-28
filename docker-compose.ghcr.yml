@@ -1,0 +1,13 @@
+services:
+  sprite-dex:
+    image: ghcr.io/YOUR_GITHUB_USERNAME/fortnite-sprite-dex:latest
+    ports:
+      - "3000:3000"
+    volumes:
+      - sprite-db:/data/db
+    environment:
+      - SESSION_SECRET=change-me-please
+    restart: unless-stopped
+
+volumes:
+  sprite-db:

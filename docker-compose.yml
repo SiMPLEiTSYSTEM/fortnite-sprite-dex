@@ -1,0 +1,14 @@
+services:
+  sprite-dex:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - sprite-db:/data/db
+    environment:
+      - SESSION_SECRET=change-me-please
+      - PORT=3000
+    restart: unless-stopped
+
+volumes:
+  sprite-db:

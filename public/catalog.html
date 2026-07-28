@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprite Dex — Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo">🎮 SPRITE DEX</div>
+    <div class="counters">
+      <div class="badge badge-owned">🎯 Owned: <b id="owned-count">0 / 0</b></div>
+      <div class="badge badge-mastered">⭐ Mastered: <b id="mastered-count">0 / 0</b></div>
+    </div>
+    <div class="header-right">
+      <span class="user-pill" id="user-pill">…</span>
+      <button class="btn-sm btn-admin hidden" id="admin-btn">⚙ Admin</button>
+      <button class="btn-sm" id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <div class="filter-bar">
+    <input type="text" id="search" placeholder="🔍 Search sprites..." />
+    <select id="filter-type"><option value="">Sprite Type ▾</option></select>
+    <select id="filter-variant"><option value="">Variant ▾</option></select>
+    <select id="filter-rarity"><option value="">Rarity ▾</option></select>
+    <div class="status-group" id="status-group">
+      <button data-status="all" class="active">All</button>
+      <button data-status="owned">Owned</button>
+      <button data-status="unmastered">Unmastered</button>
+      <button data-status="mastered">Mastered</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="include-unreleased" /> Include Unreleased</label>
+    <button class="btn-sm" id="clear-filters">Clear Filters</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <!-- Modal -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal" id="modal"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">✓ Saved</div>
+
+  <!-- Mastery Monday -->
+  <div class="mm-overlay hidden" id="mm-overlay">
+    <div class="mm-box">
+      <div class="mm-title">⚡ MASTERY MONDAY ⚡</div>
+      <div class="mm-sub">Double the grind. Double the glory.</div>
+      <ul class="mm-perks">
+        <li>⚡ DOUBLE SPRITE XP</li>
+        <li>💠 DOUBLE SPRITE DUST</li>
+        <li>🌟 INCREASED LEGENDARY SPAWNS</li>
+        <li>👑 INCREASED MYTHIC SPAWNS</li>
+      </ul>
+      <div><button class="mm-btn" id="mm-dismiss">Let's Grind! ⚡</button></div>
+    </div>
+  </div>
+
+  <script src="/js/catalog.js"></script>
+</body>
+</html>

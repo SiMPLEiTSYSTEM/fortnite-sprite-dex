@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprite Dex — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo">⚙ ADMIN PORTAL</div>
+    <div class="header-right">
+      <a class="btn-sm" href="/catalog.html">← Back to Catalog</a>
+      <button class="btn-sm" id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <div class="admin-wrap">
+    <div class="stats-bar">
+      <div class="stat-card"><div class="num" id="stat-users">0</div><div class="lbl">Total Users</div></div>
+      <div class="stat-card"><div class="num" id="stat-sprites">0</div><div class="lbl">Released Sprites</div></div>
+      <div class="stat-card"><div class="num" id="stat-owned">0</div><div class="lbl">Total Owned</div></div>
+      <div class="stat-card"><div class="num" id="stat-mastered">0</div><div class="lbl">Total Mastered</div></div>
+    </div>
+
+    <div class="panel">
+      <h3>Create User</h3>
+      <form class="create-form" id="create-form">
+        <div class="field">
+          <label>Username</label>
+          <input type="text" id="new-username" required />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="text" id="new-password" required />
+        </div>
+        <label class="chk"><input type="checkbox" id="new-admin" /> Admin</label>
+        <button type="submit" class="btn-primary" style="width:auto;margin-top:0;">Create</button>
+      </form>
+      <div class="error-msg" id="create-error" style="text-align:left;"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Users</h3>
+      <table class="users-table">
+        <thead>
+          <tr>
+            <th>Username</th><th>Role</th><th>Owned</th><th>Mastered</th><th>Created</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="users-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">✓ Done</div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
