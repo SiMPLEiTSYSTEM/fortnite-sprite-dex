@@ -5,6 +5,9 @@ services:
       - "3000:3000"
     volumes:
       - sprite-db:/data/db
+      # Drop your own sprite PNGs in ./custom-sprites to override the bundled art.
+      # Filename = sprite slug, e.g. batman.png, batman-gold.png, batman-holofoil.png
+      - ./custom-sprites:/data/images
     environment:
       - SESSION_SECRET=change-me-please
       - PORT=3000

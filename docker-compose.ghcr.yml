@@ -1,10 +1,13 @@
 services:
   sprite-dex:
-    image: ghcr.io/simplefitsystem/fortnite-sprite-dex:latest
+    image: ghcr.io/simpleitsystem/fortnite-sprite-dex:latest
     ports:
       - "3000:3000"
     volumes:
       - sprite-db:/data/db
+      # Drop your own sprite PNGs in ./custom-sprites to override the bundled art.
+      # Filename = sprite slug, e.g. batman.png, batman-gold.png, batman-holofoil.png
+      - ./custom-sprites:/data/images
     environment:
       - SESSION_SECRET=change-me-please
     restart: unless-stopped

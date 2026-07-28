@@ -78,7 +78,7 @@ git push origin main
 
 Once added, this workflow will **automatically**:
 - ✅ Build your Docker image every time you push to `main`
-- ✅ Push it to `ghcr.io/simplefitsystem/fortnite-sprite-dex:latest`
+- ✅ Push it to `ghcr.io/simpleitsystem/fortnite-sprite-dex:latest`
 - ✅ Tag with commit SHA for versioning
 - ✅ Make the image publicly accessible (you'll need to change package visibility - see below)
 

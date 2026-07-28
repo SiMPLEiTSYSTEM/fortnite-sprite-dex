@@ -7,6 +7,7 @@ const { bootstrap } = require('./db');
 const authRoutes = require('./routes/auth');
 const spriteRoutes = require('./routes/sprites');
 const adminRoutes = require('./routes/admin');
+const imageRoutes = require('./routes/images');
 
 const PORT = process.env.PORT || 3000;
 const SESSION_SECRET = process.env.SESSION_SECRET || 'sprite-dex-secret-change-me';
@@ -31,6 +32,9 @@ app.use(session({
 app.use('/api/auth', authRoutes);
 app.use('/api/sprites', spriteRoutes);
 app.use('/api/admin', adminRoutes);
+
+// Sprite images (user overrides + bundled fortnite.gg art, falls back to emoji client-side)
+app.use('/sprite-image', imageRoutes);
 
 // Static frontend
 app.use(express.static(path.join(__dirname, '..', 'public')));

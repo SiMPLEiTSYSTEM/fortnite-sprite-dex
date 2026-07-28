@@ -4,6 +4,22 @@ let currentUser = null;
 
 const LEVEL_LABELS = ['Unowned', '1', '2', '3', '4', '★'];
 
+// ---------- Sprite image helpers ----------
+// Slug must match the bundled/override PNG filenames, e.g. "batman", "batman-gold".
+function slugify(str) {
+  return String(str || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+function imageSlug(s) {
+  const base = slugify(s.type || s.name);
+  return s.variant ? `${base}-${slugify(s.variant)}` : base;
+}
+function spriteImageUrl(s) {
+  return `/sprite-image/${imageSlug(s)}`;
+}
+
 const filters = {
   search: '',
   type: '',
@@ -177,10 +193,25 @@ function buildCard(s) {
     card.appendChild(ribbon);
   }
 
+  const art = document.createElement('div');
+  art.className = 'card-art';
+  const img = document.createElement('img');
+  img.className = 'card-img';
+  img.loading = 'lazy';
+  img.alt = s.name;
+  img.src = spriteImageUrl(s);
   const emoji = document.createElement('div');
   emoji.className = 'card-emoji';
   emoji.textContent = s.emoji || '❔';
-  card.appendChild(emoji);
+  emoji.style.display = 'none';
+  // If the real sprite image is missing, fall back to the emoji icon.
+  img.addEventListener('error', () => {
+    img.style.display = 'none';
+    emoji.style.display = '';
+  });
+  art.appendChild(img);
+  art.appendChild(emoji);
+  card.appendChild(art);
 
   const name = document.createElement('div');
   name.className = 'card-name';
@@ -286,7 +317,11 @@ function openModal(s) {
 
   modal.innerHTML = `
     <div class="modal-head">
-      <div class="modal-emoji">${s.emoji || '❔'}</div>
+      <div class="modal-art">
+        <img class="modal-img" alt="${escapeHtml(s.name)}" src="${spriteImageUrl(s)}"
+             onerror="this.style.display='none';this.nextElementSibling.style.display=''">
+        <div class="modal-emoji" style="display:none">${s.emoji || '❔'}</div>
+      </div>
       <div>
         <div class="modal-title">${escapeHtml(s.name)}</div>
         <span class="rarity-badge ${s.rarity}">${s.rarity}</span>

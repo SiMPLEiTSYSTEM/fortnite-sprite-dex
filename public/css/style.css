@@ -264,7 +264,9 @@ input:focus, select:focus { outline: none; border-color: var(--accent-blue); box
   border: 1px solid rgba(255,255,255,0.15);
 }
 
-.card-emoji { font-size: 3.4rem; text-align: center; margin: 12px 0 6px; line-height: 1; filter: drop-shadow(0 0 8px rgba(0,0,0,0.4)); }
+.card-art { display: flex; align-items: center; justify-content: center; height: 84px; margin: 12px 0 6px; }
+.card-img { max-height: 84px; max-width: 84px; object-fit: contain; image-rendering: auto; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45)); }
+.card-emoji { font-size: 3.4rem; text-align: center; line-height: 1; filter: drop-shadow(0 0 8px rgba(0,0,0,0.4)); }
 .card-name { text-align: center; font-weight: 700; font-size: 1.15rem; letter-spacing: 0.5px; }
 .card-ability {
   text-align: center;
@@ -350,6 +352,8 @@ input:focus, select:focus { outline: none; border-color: var(--accent-blue); box
   box-shadow: 0 0 50px rgba(0,212,255,0.25);
 }
 .modal-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.modal-art { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; flex-shrink: 0; }
+.modal-img { max-width: 64px; max-height: 64px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45)); }
 .modal-emoji { font-size: 2.8rem; }
 .modal-title { font-size: 1.5rem; font-weight: 800; }
 .modal-close {
